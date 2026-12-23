@@ -300,14 +300,24 @@ document.querySelectorAll('#pad .key[data-k]').forEach(btn => {
     if (k === 'DEL') state.expr = state.expr.slice(0, -1);
     else if (k === '=') { compute(); return; }
     else if (k === 'CMD') { toggleCmd(); return; }
+    else if (k === 'CE') { state.expr = ''; histLine.textContent = ''; livePreview(); return; }
+    else if (k === 'C') { clearEverything(); return; }
     else if (MEM_KEYS.includes(k)) { memoryOp(k); return; }
     else state.expr += k;
     livePreview();
   });
 });
-$('clearAll').addEventListener('click', () => {
-  state.expr = ''; histLine.textContent = ''; livePreview();
-});
+function clearEverything() {
+  state.expr = '';
+  state.ans = 0;
+  state.history = [];
+  histLine.textContent = '';
+  resultLine.textContent = '';
+  resultLine.className = 'result';
+  exprLine.textContent = '';
+  saveAll(); renderHist();
+  flash('Tout effacé', true);
+}
 
 /* --- Mode d'angle --- */
 document.querySelectorAll('#angleSeg button').forEach(b => {
