@@ -94,25 +94,25 @@
     <button class="key op" data-k="8">8</button>
     <button class="key op" data-k="9">9</button>
     <button class="key op" data-k="/">÷</button>
-    <button class="key op" data-k="%">%</button>
+    <button class="key util" id="keyC" data-k="C">C</button>
 
     <button class="key op" data-k="4">4</button>
     <button class="key op" data-k="5">5</button>
     <button class="key op" data-k="6">6</button>
     <button class="key op" data-k="*">×</button>
-    <button class="key op" data-k="ans">ans</button>
+    <button class="key util" data-k="CE">CE</button>
 
     <button class="key op" data-k="1">1</button>
     <button class="key op" data-k="2">2</button>
     <button class="key op" data-k="3">3</button>
     <button class="key op" data-k="-">−</button>
-    <button class="key util" data-k="CMD">ƒ(x)</button>
+    <button class="key op" data-k="ans">ans</button>
 
     <button class="key op" data-k="0">0</button>
     <button class="key op" data-k=".">,</button>
     <button class="key op" data-k="+">+</button>
     <button class="key eq" data-k="=">=</button>
-    <button class="key util" id="clearAll">C</button>
+    <button class="key util" data-k="CMD">ƒ(x)</button>
   </div>
 </main>
 
@@ -145,6 +145,9 @@
 
     <h3>Mémoire</h3>
     <p><code>MS</code> enregistre la valeur affichée, <code>M+</code>/<code>M−</code> l'ajoute/soustrait, <code>MR</code> la rappelle, <code>MC</code> l'efface. L'indicateur <code>M</code> s'affiche quand elle contient une valeur.</p>
+
+    <h3>CE et C</h3>
+    <p><code>CE</code> efface uniquement la saisie en cours. <code>C</code> remet tout à zéro : saisie, résultat et <strong>historique complet</strong>. Le bouton « Tout effacer » du panneau Historique a le même effet.</p>
 
     <h3>Programmation</h3>
     <p>Le bouton <code>ƒ(x)</code> ouvre la ligne de commande :</p>
