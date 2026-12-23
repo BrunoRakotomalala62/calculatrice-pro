@@ -4,18 +4,25 @@ Calculatrice **programmable** pour Android. Interface web (HTML/JS, sans dépend
 
 ## Fonctionnalités
 
-- Calculs scientifiques : `sin`, `cos`, `tan`, `ln`, `log`, `sqrt`, `^`, `!`, `%`...
+- **Modes d'angle** : DEG / RAD / GRAD (barre sous le titre, persistant)
+- **Trigonométrie** : `sin`, `cos`, `tan`, `asin`, `acos`, `atan` + hyperboliques `sinh`, `cosh`, `tanh`…
+- **Logarithmes & racines** : `ln`, `log`, `log2`, `sqrt`, `cbrt`, `exp`
+- **Puissances** : `x²`, `x³`, `xʸ`, `10ˣ`, `eˣ`, factorielle `!`
+- **Combinatoire** : `ncr(n, r)`, `npr(n, r)`, `hypot(a, b)`, `abs`, `sign`…
+- **Mémoire** : `MS` (mémoriser), `M+`/`M−` (cumuler), `MR` (rappeler), `MC` (effacer)
 - **Multiplication implicite** : `2x`, `3(4+1)`, `(x+1)(x-1)`
 - **Variables** : `x = 5` puis `2x`
 - **Fonctions personnalisées** : `f(x) = x^2 + 2x - 1` puis `f(3)`, plusieurs paramètres `g(x, y) = sqrt(x^2 + y^2)`
 - Fonctions **récursives** possibles : `fib(n) = fib(n-1) + fib(n-2)`
-- Historique (200 calculs), réutilisation via `ans`
-- Persistance locale (variables, fonctions, historique)
+- **Historique** (200 calculs, réutilisable via `ans`)
+- Persistance locale (variables, fonctions, historique, mode d'angle, mémoire)
 - 100 % hors ligne, aucune permission Android
 
 ## Tester sans compiler
 
-Ouvrir `www/index.html` dans un navigateur, ou :
+Version en ligne : https://calculatrice-pro-618.netlify.app
+
+Ou localement — ouvrir `www/index.html` dans un navigateur, ou :
 
 ```bash
 npx serve www
