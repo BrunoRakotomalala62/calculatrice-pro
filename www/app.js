@@ -1,13 +1,27 @@
 /* ===== Moteur d'évaluation ===== */
+const ANGLE = { DEG: Math.PI / 180, RAD: 1, GRAD: Math.PI / 200 };
+const toRad = v => v * ANGLE[state.angle];
+const fromRad = v => v / ANGLE[state.angle];
+
 const BUILTIN = {
-  sin: x => Math.sin(x), cos: x => Math.cos(x), tan: x => Math.tan(x),
-  asin: x => Math.asin(x), acos: x => Math.acos(x), atan: x => Math.atan(x),
+  // trigonométrie (unité selon le mode DEG/RAD/GRAD)
+  sin: x => Math.sin(toRad(x)), cos: x => Math.cos(toRad(x)), tan: x => Math.tan(toRad(x)),
+  asin: x => fromRad(Math.asin(x)), acos: x => fromRad(Math.acos(x)), atan: x => fromRad(Math.atan(x)),
+  // hyperboliques (sans unité)
+  sinh: x => Math.sinh(x), cosh: x => Math.cosh(x), tanh: x => Math.tanh(x),
+  asinh: x => Math.asinh(x), acosh: x => Math.acosh(x), atanh: x => Math.atanh(x),
+  // logarithmes, racines, divers
   deg: x => x * Math.PI / 180, ln: x => Math.log(x), log: x => Math.log10(x),
-  exp: x => Math.exp(x), sqrt: x => Math.sqrt(x), abs: x => Math.abs(x),
+  log2: x => Math.log2(x), exp: x => Math.exp(x), sqrt: x => Math.sqrt(x),
+  cbrt: x => Math.cbrt(x), abs: x => Math.abs(x), sign: x => Math.sign(x),
   round: x => Math.round(x), floor: x => Math.floor(x), ceil: x => Math.ceil(x),
+  // 2 arguments
   min: (a, b) => Math.min(a, b), max: (a, b) => Math.max(a, b),
-  pow: (a, b) => Math.pow(a, b)
+  pow: (a, b) => Math.pow(a, b), hypot: (a, b) => Math.hypot(a, b),
+  ncr: (n, r) => fact(n) / (fact(r) * fact(n - r)),
+  npr: (n, r) => fact(n) / fact(n - r)
 };
+const TWO_ARG = ['min', 'max', 'pow', 'hypot', 'ncr', 'npr'];
 const CONSTANTS = { pi: Math.PI, e: Math.E };
 let userDefs = {};   // { name: {type:'var'|'func', value|params+body, bodySrc} }
 
@@ -148,7 +162,7 @@ function evalNode(node, scope) {
       const fn = BUILTIN[node.name];
       if (fn) {
         const args = node.args.map(a => evalNode(a, scope));
-        if (node.name === 'min' || node.name === 'max' || node.name === 'pow') {
+        if (TWO_ARG.includes(node.name)) {
           if (args.length !== 2) throw new Error(node.name + ' attend 2 arguments');
           return fn(args[0], args[1]);
         }
@@ -175,9 +189,15 @@ function evaluate(src) {
 }
 
 /* ===== Interface ===== */
-const state = { expr: '', ans: 0, history: [] };
+const state = { expr: '', ans: 0, history: [], angle: 'RAD', mem: 0 };
 const $ = id => document.getElementById(id);
 const exprLine = $('exprLine'), resultLine = $('resultLine'), histLine = $('histLine');
+
+function renderMode() {
+  document.querySelectorAll('#angleSeg button').forEach(b =>
+    b.classList.toggle('active', b.dataset.mode === state.angle));
+  $('memInd').classList.toggle('on', state.mem !== 0);
+}
 
 function fmt(n) {
   if (!isFinite(n)) return '∞';
@@ -273,12 +293,14 @@ function flash(msg, ok) {
 }
 
 /* --- Pavé --- */
+const MEM_KEYS = ['MC', 'MR', 'M+', 'M-', 'MS'];
 document.querySelectorAll('#pad .key[data-k]').forEach(btn => {
   btn.addEventListener('click', () => {
     const k = btn.dataset.k;
     if (k === 'DEL') state.expr = state.expr.slice(0, -1);
     else if (k === '=') { compute(); return; }
     else if (k === 'CMD') { toggleCmd(); return; }
+    else if (MEM_KEYS.includes(k)) { memoryOp(k); return; }
     else state.expr += k;
     livePreview();
   });
@@ -286,6 +308,26 @@ document.querySelectorAll('#pad .key[data-k]').forEach(btn => {
 $('clearAll').addEventListener('click', () => {
   state.expr = ''; histLine.textContent = ''; livePreview();
 });
+
+/* --- Mode d'angle --- */
+document.querySelectorAll('#angleSeg button').forEach(b => {
+  b.addEventListener('click', () => { state.angle = b.dataset.mode; saveAll(); renderMode(); livePreview(); });
+});
+
+/* --- Mémoire --- */
+function currentValue() {
+  try { return evaluate(state.expr.trim() || 'ans'); }
+  catch (e) { return state.ans; }
+}
+function memoryOp(op) {
+  const v = currentValue();
+  if (op === 'MC') { state.mem = 0; flash('Mémoire effacée', true); }
+  else if (op === 'MS') { state.mem = v; flash('Mémorisé : ' + fmt(v), true); }
+  else if (op === 'M+') { state.mem += v; flash('M = ' + fmt(state.mem), true); }
+  else if (op === 'M-') { state.mem -= v; flash('M = ' + fmt(state.mem), true); }
+  else if (op === 'MR') { state.expr += fmt(state.mem); livePreview(); return; }
+  saveAll(); renderMode();
+}
 
 /* --- Barre de commande --- */
 const cmdbar = $('cmdbar'), cmdInput = $('cmdInput');
@@ -353,7 +395,10 @@ $('clearDefs').addEventListener('click', () => { userDefs = {}; saveAll(); rende
 /* --- Persistance --- */
 function saveAll() {
   try {
-    localStorage.setItem('calcpro', JSON.stringify({ history: state.history.slice(0, 200), defs: userDefs, ans: state.ans }));
+    localStorage.setItem('calcpro', JSON.stringify({
+      history: state.history.slice(0, 200), defs: userDefs, ans: state.ans,
+      angle: state.angle, mem: state.mem
+    }));
   } catch (e) {}
 }
 (function load() {
@@ -362,7 +407,10 @@ function saveAll() {
     if (data.history) state.history = data.history;
     if (data.defs) userDefs = data.defs;
     if (typeof data.ans === 'number') state.ans = data.ans;
+    if (data.angle && data.angle in ANGLE) state.angle = data.angle;
+    if (typeof data.mem === 'number') state.mem = data.mem;
   } catch (e) {}
 })();
 
+renderMode();
 livePreview();
