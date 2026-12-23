@@ -1,0 +1,9 @@
+{
+  "appId": "com.teken.calculatricepro",
+  "appName": "Calculatrice Pro",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false
+  }
+}
