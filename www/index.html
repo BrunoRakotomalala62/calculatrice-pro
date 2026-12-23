@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#14161c">
+<title>Calculatrice Pro</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Calculatrice <span>Pro</span></h1>
+  <div class="tabs">
+    <button class="tab" id="tabHist">Historique</button>
+    <button class="tab" id="tabDefs">Définitions</button>
+    <button class="tab" id="tabHelp">Aide</button>
+  </div>
+</header>
+
+<div class="cmdbar" id="cmdbar">
+  <input id="cmdInput" type="text" placeholder="ex : f(x) = x^2 + 2x  ou  x = 5" autocomplete="off" spellcheck="false">
+  <button id="cmdRun">Entrer</button>
+</div>
+
+<main>
+  <div class="screen">
+    <div class="hist" id="histLine"></div>
+    <div class="expr" id="exprLine"></div>
+    <div class="result" id="resultLine"></div>
+  </div>
+
+  <div class="pad" id="pad">
+    <button class="key fn" data-k="sin(">sin</button>
+    <button class="key fn" data-k="cos(">cos</button>
+    <button class="key fn" data-k="tan(">tan</button>
+    <button class="key fn" data-k="pi">π</button>
+    <button class="key del" data-k="DEL">⌫</button>
+
+    <button class="key fn" data-k="ln(">ln</button>
+    <button class="key fn" data-k="log(">log</button>
+    <button class="key fn" data-k="sqrt(">√</button>
+    <button class="key fn" data-k="^">^</button>
+    <button class="key fn" data-k="!">!</button>
+
+    <button class="key fn" data-k="(">(</button>
+    <button class="key fn" data-k=")">)</button>
+    <button class="key fn" data-k="ans">ans</button>
+    <button class="key op" data-k="7">7</button>
+    <button class="key op" data-k="8">8</button>
+
+    <button class="key op" data-k="9">9</button>
+    <button class="key op" data-k="/">÷</button>
+    <button class="key op" data-k="4">4</button>
+    <button class="key op" data-k="5">5</button>
+    <button class="key op" data-k="6">6</button>
+
+    <button class="key op" data-k="*">×</button>
+    <button class="key op" data-k="1">1</button>
+    <button class="key op" data-k="2">2</button>
+    <button class="key op" data-k="3">3</button>
+    <button class="key op" data-k="-">−</button>
+
+    <button class="key op" data-k="0">0</button>
+    <button class="key op" data-k=".">,</button>
+    <button class="key op" data-k="+">+</button>
+    <button class="key util" data-k="CMD">ƒ(x)</button>
+    <button class="key eq" data-k="=">=</button>
+
+    <button class="key util" id="clearAll" style="grid-column: span 4;">C</button>
+  </div>
+</main>
+
+<!-- Panneau Historique -->
+<div class="panel" id="panelHist">
+  <div class="panel-head">
+    <h2>Historique</h2>
+    <button id="clearHist">Tout effacer</button>
+  </div>
+  <div class="panel-body" id="histBody"></div>
+</div>
+
+<!-- Panneau Définitions -->
+<div class="panel" id="panelDefs">
+  <div class="panel-head">
+    <h2>Variables & fonctions</h2>
+    <button id="clearDefs">Tout effacer</button>
+  </div>
+  <div class="panel-body" id="defsBody"></div>
+</div>
+
+<!-- Panneau Aide -->
+<div class="panel" id="panelHelp">
+  <div class="panel-head">
+    <h2>Aide</h2>
+  </div>
+  <div class="panel-body help">
+    <h3>Calculs</h3>
+    <p>Saisissez une expression avec le pavé ou le bouton <code>ƒ(x)</code>. Touchez une entrée de l'historique pour la réutiliser (<code>ans</code> = dernier résultat).</p>
+
+    <h3>Programmation</h3>
+    <p>Le bouton <code>ƒ(x)</code> ouvre la ligne de commande :</p>
+    <ul>
+      <li><code>x = 5</code> — définir une variable</li>
+      <li><code>f(x) = x^2 + 2x - 1</code> — définir une fonction</li>
+      <li><code>g(x, y) = sqrt(x^2 + y^2)</code> — plusieurs paramètres</li>
+      <li><code>f(3)</code>, <code>g(3, 4)</code> — appeler une fonction</li>
+      <li><code>supprimer f</code> ou <code>supprimer x</code> — retirer une définition</li>
+    </ul>
+
+    <h3>Fonctions intégrées</h3>
+    <ul>
+      <li><code>sin cos tan asin acos atan</code> (radians), <code>deg(</code> pour convertir</li>
+      <li><code>ln log exp sqrt abs round floor ceil</code></li>
+      <li><code>min(a,b) max(a,b) pow(a,b)</code></li>
+      <li><code>!</code> factorielle, <code>^</code> puissance, <code>%</code> modulo</li>
+      <li>Constantes : <code>pi</code>, <code>e</code></li>
+    </ul>
+
+    <h3>Exemples</h3>
+    <ul>
+      <li><code>aire(r) = pi * r^2</code> puis <code>aire(2.5)</code></li>
+      <li><code>hyp(x, y) = sqrt(x^2 + y^2)</code></li>
+    </ul>
+  </div>
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
