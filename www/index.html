@@ -18,6 +18,15 @@
   </div>
 </header>
 
+<div class="modebar">
+  <div class="seg" id="angleSeg">
+    <button data-mode="DEG" title="Degrés">DEG</button>
+    <button data-mode="RAD" title="Radians">RAD</button>
+    <button data-mode="GRAD" title="Grades">GRAD</button>
+  </div>
+  <div class="memind" id="memInd" title="Mémoire">M</div>
+</div>
+
 <div class="cmdbar" id="cmdbar">
   <input id="cmdInput" type="text" placeholder="ex : f(x) = x^2 + 2x  ou  x = 5" autocomplete="off" spellcheck="false">
   <button id="cmdRun">Entrer</button>
@@ -31,43 +40,79 @@
   </div>
 
   <div class="pad" id="pad">
-    <button class="key fn" data-k="sin(">sin</button>
-    <button class="key fn" data-k="cos(">cos</button>
-    <button class="key fn" data-k="tan(">tan</button>
-    <button class="key fn" data-k="pi">π</button>
-    <button class="key del" data-k="DEL">⌫</button>
+    <!-- Rangée 1 : trigonométrie -->
+    <button class="key sci" data-k="sin(">sin</button>
+    <button class="key sci" data-k="cos(">cos</button>
+    <button class="key sci" data-k="tan(">tan</button>
+    <button class="key sci" data-k="asin(">sin⁻¹</button>
+    <button class="key sci" data-k="acos(">cos⁻¹</button>
 
-    <button class="key fn" data-k="ln(">ln</button>
-    <button class="key fn" data-k="log(">log</button>
-    <button class="key fn" data-k="sqrt(">√</button>
-    <button class="key fn" data-k="^">^</button>
-    <button class="key fn" data-k="!">!</button>
+    <!-- Rangée 2 : trigonométrie (suite) + hyperboliques -->
+    <button class="key sci" data-k="atan(">tan⁻¹</button>
+    <button class="key sci" data-k="sinh(">sinh</button>
+    <button class="key sci" data-k="cosh(">cosh</button>
+    <button class="key sci" data-k="tanh(">tanh</button>
+    <button class="key sci" data-k="asinh(">sh⁻¹</button>
 
+    <!-- Rangée 3 : logarithmes et racines -->
+    <button class="key sci" data-k="ln(">ln</button>
+    <button class="key sci" data-k="log(">log</button>
+    <button class="key sci" data-k="log2(">log₂</button>
+    <button class="key sci" data-k="sqrt(">√</button>
+    <button class="key sci" data-k="cbrt(">∛</button>
+
+    <!-- Rangée 4 : puissances et exponentielles -->
+    <button class="key sci" data-k="^2">x²</button>
+    <button class="key sci" data-k="^3">x³</button>
+    <button class="key sci" data-k="^">xʸ</button>
+    <button class="key sci" data-k="10^">10ˣ</button>
+    <button class="key sci" data-k="e^">eˣ</button>
+
+    <!-- Rangée 5 : combinatoire et outils -->
+    <button class="key sci" data-k="!">n!</button>
+    <button class="key sci" data-k="ncr(">nCr</button>
+    <button class="key sci" data-k="npr(">nPr</button>
+    <button class="key sci" data-k="abs(">|x|</button>
+    <button class="key sci" data-k="1/">1/x</button>
+
+    <!-- Rangée 6 : mémoire -->
+    <button class="key mem" data-k="MC">MC</button>
+    <button class="key mem" data-k="MR">MR</button>
+    <button class="key mem" data-k="M+">M+</button>
+    <button class="key mem" data-k="M-">M−</button>
+    <button class="key mem" data-k="MS">MS</button>
+
+    <!-- Rangée 7 : constantes et parenthèses -->
     <button class="key fn" data-k="(">(</button>
     <button class="key fn" data-k=")">)</button>
-    <button class="key fn" data-k="ans">ans</button>
+    <button class="key fn" data-k="pi">π</button>
+    <button class="key fn" data-k="e">e</button>
+    <button class="key del" data-k="DEL">⌫</button>
+
+    <!-- Pavé numérique -->
     <button class="key op" data-k="7">7</button>
     <button class="key op" data-k="8">8</button>
-
     <button class="key op" data-k="9">9</button>
     <button class="key op" data-k="/">÷</button>
+    <button class="key op" data-k="%">%</button>
+
     <button class="key op" data-k="4">4</button>
     <button class="key op" data-k="5">5</button>
     <button class="key op" data-k="6">6</button>
-
     <button class="key op" data-k="*">×</button>
+    <button class="key op" data-k="ans">ans</button>
+
     <button class="key op" data-k="1">1</button>
     <button class="key op" data-k="2">2</button>
     <button class="key op" data-k="3">3</button>
     <button class="key op" data-k="-">−</button>
+    <button class="key util" data-k="CMD">ƒ(x)</button>
 
     <button class="key op" data-k="0">0</button>
     <button class="key op" data-k=".">,</button>
     <button class="key op" data-k="+">+</button>
-    <button class="key util" data-k="CMD">ƒ(x)</button>
     <button class="key eq" data-k="=">=</button>
-
-    <button class="key util" id="clearAll" style="grid-column: span 4;">C</button>
+    <button class="key util" id="clearAll">C</button>
   </div>
 </main>
 
@@ -95,8 +140,11 @@
     <h2>Aide</h2>
   </div>
   <div class="panel-body help">
-    <h3>Calculs</h3>
-    <p>Saisissez une expression avec le pavé ou le bouton <code>ƒ(x)</code>. Touchez une entrée de l'historique pour la réutiliser (<code>ans</code> = dernier résultat).</p>
+    <h3>Modes d'angle</h3>
+    <p>La barre DEG / RAD / GRAD définit l'unité des fonctions trigonométriques : <code>sin(30)</code> = 0,5 en mode DEG, <code>sin(pi/2)</code> = 1 en mode RAD. Les fonctions inverses (<code>asin(</code>…) renvoient le résultat dans l'unité choisie.</p>
+
+    <h3>Mémoire</h3>
+    <p><code>MS</code> enregistre la valeur affichée, <code>M+</code>/<code>M−</code> l'ajoute/soustrait, <code>MR</code> la rappelle, <code>MC</code> l'efface. L'indicateur <code>M</code> s'affiche quand elle contient une valeur.</p>
 
     <h3>Programmation</h3>
     <p>Le bouton <code>ƒ(x)</code> ouvre la ligne de commande :</p>
@@ -110,17 +158,20 @@
 
     <h3>Fonctions intégrées</h3>
     <ul>
-      <li><code>sin cos tan asin acos atan</code> (radians), <code>deg(</code> pour convertir</li>
-      <li><code>ln log exp sqrt abs round floor ceil</code></li>
-      <li><code>min(a,b) max(a,b) pow(a,b)</code></li>
+      <li><code>sin cos tan asin acos atan</code> — selon le mode d'angle</li>
+      <li><code>sinh cosh tanh asinh</code> — hyperboliques</li>
+      <li><code>ln log log₂ sqrt cbrt exp abs</code></li>
+      <li><code>min max pow hypot ncr npr</code> — 2 arguments</li>
+      <li><code>round floor ceil</code></li>
       <li><code>!</code> factorielle, <code>^</code> puissance, <code>%</code> modulo</li>
-      <li>Constantes : <code>pi</code>, <code>e</code></li>
+      <li>Constantes : <code>pi</code>, <code>e</code> · <code>ans</code> = dernier résultat</li>
     </ul>
 
     <h3>Exemples</h3>
     <ul>
       <li><code>aire(r) = pi * r^2</code> puis <code>aire(2.5)</code></li>
-      <li><code>hyp(x, y) = sqrt(x^2 + y^2)</code></li>
+      <li><code>ncr(49, 6)</code> — combinaisons du loto</li>
+      <li><code>fib(n) = fib(n-1) + fib(n-2)</code> avec <code>fib(0)=0, fib(1)=1</code></li>
     </ul>
   </div>
 </div>
